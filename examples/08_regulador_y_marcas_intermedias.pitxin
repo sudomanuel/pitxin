@@ -1,0 +1,22 @@
+# Archivo de prueba 08 - Velocidad con regulador y detección de marcas intermedias
+#
+#   - A sale muy lento (regulador al 5 %): su marca A2 a 50 mm se detecta de sobra.
+#   - D va a toda velocidad: su marca D2 es un tramo de 40 a 60 mm para que no se la salte.
+#   - K1 y K2 recuerdan que se vieron las marcas; las lámparas H1 y H2 lo muestran.
+
+cil A bi A0 A1 Y1 Y2 +A2@50        # leva de 45 a 55 mm
+cil D bi D0 D1 Y6 Y7 +D2@40-60     # tramo exacto
+reg A+ 5
+diag A D 20s
+puls S1 S2
+
+Y1 = S1
+Y6 = S1
+Y2 = A1
+Y7 = D1
+K1 = (A2 | K1) S2'
+K2 = (D2 | K2) S2'
+H1 = K1
+H2 = K2
+
+test S1 -> A+D+ D- A-

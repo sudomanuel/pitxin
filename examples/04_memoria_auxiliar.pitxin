@@ -1,0 +1,29 @@
+# Archivo de prueba 04 - Alimentador con electroimán: un diseño que el nivel seq no hace solo
+#
+# La secuencia repite un tramo agregando un cilindro:  A+ A- B+ A+ A- B- A+ A- (B+ C+) A+ A- (B- C-)
+# Con seq saldrían 8 memorias; escrito a mano basta con 4 memorias de grupo y una memoria auxiliar KX
+# que recuerda en qué "vuelta" va el ciclo. Así se mezclan ideas propias con el lenguaje.
+#   - S1 es un interruptor: señal de "placa lista" que llega de la cinta.
+#   - EM es la lámpara que representa el electroimán.
+
+cil A bi S3 S4 Y1 Y2
+cil B bi B1 B2 Y3 Y4
+cil C bi B3 B4 Y5 Y6
+diag A B C 30s
+inter S1
+
+K1 = (KX S3 B1 B3 | S1 S3 B1 B3 | K1) K2'  # grupo 1: A+
+K2 = (K1 S4 | K2) K3'                       # grupo 2: A- B+ (y C+ en la segunda vuelta)
+K3 = (K2 B2 B4 | K2 B2 KX' | K3) K4'        # grupo 3: A+
+K4 = (K3 S4 | K4) K1'                       # grupo 4: A- B- C-
+KX = (K3 B3 | KX) B4'                       # memoria auxiliar: segunda vuelta
+---
+Y1 = K1 | K3
+Y2 = K2 | K4
+Y3 = K2 S3
+Y4 = K4 S3
+Y5 = K2 S3 KX
+Y6 = K4 S3
+lamp EM = K2 | K3                           # electroimán encendido
+
+test S1=1 -> A+ A- B+ A+ A- B- A+ A- B+C+ A+ A- B-C-

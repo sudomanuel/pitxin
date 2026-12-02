@@ -1,0 +1,1070 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="17.00" TargetName="PLANTILLA" TargetType="Controller" ContainsContext="false" Owner="Rockwell Automation" ExportDate="Sun Sep 27 23:50:59 2026" ExportOptions="DecoratedData AllProjDocTrans">
+<Controller Use="Target" Name="PLANTILLA" ProcessorType="1769-L32E" MajorRev="17" MinorRev="4" TimeSlice="20" ShareUnusedTimeSlice="1" ProjectCreationDate="Mon Jan 25 20:24:21 2010" LastModifiedDate="Mon Jan 25 21:41:42 2010" SFCExecutionControl="CurrentActive" SFCRestartPosition="MostRecent"
+ SFCLastScan="DontScan" ProjectSN="16#404b_d41f" MatchProjectToController="false" InhibitAutomaticFirmwareUpdate="0">
+<RedundancyInfo Enabled="false" KeepTestEditsOnSwitchOver="false" IOMemoryPadPercentage="90" DataTablePadPercentage="50"/>
+<Security Code="0"/>
+<SafetyInfo/>
+<DataTypes/>
+<Modules>
+<Module Name="Controller" CatalogNumber="1769-L32E" Vendor="1" ProductType="14" ProductCode="77" Major="17" Minor="4" ParentModule="Controller" ParentModPortId="1" Inhibited="false" MajorFault="true"
+>
+<EKey State="ExactMatch"/>
+<Ports>
+<Port Id="1" Address="0" Type="CompactLogixL32EController" Upstream="false">
+<Bus/>
+</Port>
+</Ports>
+</Module>
+<Module Name="LocalENB" CatalogNumber="1769-L32E Ethernet Port" Vendor="1" ProductType="12" ProductCode="158" Major="17" Minor="2" ParentModule="Controller" ParentModPortId="1" Inhibited="false" MajorFault="false"
+>
+<EKey State="CompatibleModule"/>
+<Ports>
+<Port Id="1" Address="1" Type="CompactLogixL32Ethernet" Upstream="true"/>
+<Port Id="2" Type="Ethernet" Upstream="false">
+<Bus/>
+</Port>
+</Ports>
+</Module>
+<Module Name="Local" CatalogNumber="CompactBus" Vendor="1" ProductType="12" ProductCode="71" Major="17" Minor="2" ParentModule="Controller" ParentModPortId="1" Inhibited="false" MajorFault="true"
+>
+<EKey State="ExactMatch"/>
+<Ports>
+<Port Id="1" Address="0" Type="Compact" Upstream="false">
+<Bus Size="17"/>
+</Port>
+<Port Id="2" Address="3" Type="CompactVirtualAdapter" Upstream="true"/>
+</Ports>
+<Communications CommMethod="805306369">
+<Connections>
+<Connection Name="Output" RPI="5000" Type="Input" EventID="0" ProgrammaticallySendEventTrigger="false"/>
+</Connections>
+</Communications>
+<ExtendedProperties><public><ConfigID>900</ConfigID></public></ExtendedProperties>
+</Module>
+<Module Name="ID" CatalogNumber="1769-IQ16/A" Vendor="1" ProductType="7" ProductCode="67" Major="1" Minor="1" ParentModule="Local" ParentModPortId="1" Inhibited="false" MajorFault="true"
+>
+<EKey State="CompatibleModule"/>
+<Ports>
+<Port Id="1" Address="1" Type="Compact" Upstream="true"/>
+</Ports>
+<Communications CommMethod="536870913">
+<ConfigData ConfigSize="4">
+<Data>08 00 00 00 66 00 00 00 01 00 00 00</Data>
+</ConfigData>
+<Connections>
+<Connection Name="Input" RPI="5000" Type="Input" EventID="0" ProgrammaticallySendEventTrigger="false">
+<InputTag>
+<ForceData>00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00</ForceData>
+<Data Format="Decorated"><Structure DataType="AB:1769_DI16:I:0">
+<DataValueMember Name="Fault" DataType="DINT" Radix="Binary" Value="2#0000_0000_0000_0000_0000_0000_0000_0000"/>
+<DataValueMember Name="Data" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+</Structure>
+</Data>
+</InputTag>
+</Connection>
+</Connections>
+</Communications>
+<ExtendedProperties><public><ConfigID>250</ConfigID></public></ExtendedProperties>
+</Module>
+<Module Name="OD" CatalogNumber="1769-OW16/A" Vendor="1" ProductType="7" ProductCode="85" Major="1" Minor="1" ParentModule="Local" ParentModPortId="1" Inhibited="false" MajorFault="true"
+>
+<EKey State="CompatibleModule"/>
+<Ports>
+<Port Id="1" Address="2" Type="Compact" Upstream="true"/>
+</Ports>
+<Communications CommMethod="536870913">
+<ConfigTag ConfigSize="14">
+<Data>12 00 00 00 66 00 00 00 01 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00</Data>
+<Data Format="Decorated"><Structure DataType="AB:1769_DO16:C:0">
+<DataValueMember Name="Config" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="ProgToFaultEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ProgMode" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="ProgValue" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="FaultMode" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="FaultValue" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+</Structure>
+</Data>
+</ConfigTag>
+<Connections>
+<Connection Name="Output" RPI="5000" Type="Output" EventID="0" ProgrammaticallySendEventTrigger="false">
+<InputTag>
+<ForceData>00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00</ForceData>
+<Data Format="Decorated"><Structure DataType="AB:1769_DO16:I:0">
+<DataValueMember Name="Fault" DataType="DINT" Radix="Binary" Value="2#0000_0000_0000_0000_0000_0000_0000_0000"/>
+<DataValueMember Name="ReadBack" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+</Structure>
+</Data>
+</InputTag>
+<OutputTag>
+<Data>00 00 00 00</Data>
+<ForceData>00 00 00 00 00 00 00 00 00 00 00 00</ForceData>
+<Data Format="Decorated"><Structure DataType="AB:1769_DO16:O:0">
+<DataValueMember Name="Data" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+</Structure>
+</Data>
+</OutputTag>
+</Connection>
+</Connections>
+</Communications>
+<ExtendedProperties><public><ConfigID>150</ConfigID></public></ExtendedProperties>
+</Module>
+<Module Name="IA" CatalogNumber="1769-IF8/A" Vendor="1" ProductType="10" ProductCode="38" Major="1" Minor="1" ParentModule="Local" ParentModPortId="1" Inhibited="false" MajorFault="true"
+>
+<EKey State="CompatibleModule"/>
+<Ports>
+<Port Id="1" Address="3" Type="Compact" Upstream="true"/>
+</Ports>
+<Communications CommMethod="536870913">
+<ConfigTag ConfigSize="104">
+<Data>6C 00 00 00 66 00 00 00 01 00 00 00 64 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</Data>
+<Data Format="Decorated"><Structure DataType="AB:1769_IF8:C:0">
+<DataValueMember Name="RTSInterval" DataType="INT" Radix="Decimal" Value="100"/>
+<DataValueMember Name="RTSEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch0Filter" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch0AlarmInterruptEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch0AlarmLatchEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch0AlarmEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch0En" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch0Range" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch0DataFormat" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch0HAlarmLimit" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch0LAlarmLimit" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch0AlarmDeadband" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch1Filter" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch1AlarmInterruptEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch1AlarmLatchEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch1AlarmEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch1En" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch1Range" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch1DataFormat" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch1HAlarmLimit" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch1LAlarmLimit" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch1AlarmDeadband" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch2Filter" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch2AlarmInterruptEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch2AlarmLatchEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch2AlarmEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch2En" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch2Range" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch2DataFormat" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch2HAlarmLimit" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch2LAlarmLimit" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch2AlarmDeadband" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch3Filter" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch3AlarmInterruptEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch3AlarmLatchEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch3AlarmEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch3En" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch3Range" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch3DataFormat" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch3HAlarmLimit" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch3LAlarmLimit" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch3AlarmDeadband" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch4Filter" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch4AlarmInterruptEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch4AlarmLatchEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch4AlarmEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch4En" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch4Range" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch4DataFormat" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch4HAlarmLimit" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch4LAlarmLimit" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch4AlarmDeadband" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch5Filter" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch5AlarmInterruptEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch5AlarmLatchEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch5AlarmEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch5En" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch5Range" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch5DataFormat" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch5HAlarmLimit" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch5LAlarmLimit" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch5AlarmDeadband" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch6Filter" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch6AlarmInterruptEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch6AlarmLatchEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch6AlarmEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch6En" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch6Range" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch6DataFormat" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch6HAlarmLimit" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch6LAlarmLimit" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch6AlarmDeadband" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch7Filter" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch7AlarmInterruptEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch7AlarmLatchEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch7AlarmEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch7En" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch7Range" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch7DataFormat" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch7HAlarmLimit" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch7LAlarmLimit" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch7AlarmDeadband" DataType="INT" Radix="Decimal" Value="0"/>
+</Structure>
+</Data>
+</ConfigTag>
+<Connections>
+<Connection Name="Output" RPI="5000" Type="Output" EventID="0" ProgrammaticallySendEventTrigger="false">
+<InputTag>
+<ForceData>00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00</ForceData>
+<Data Format="Decorated"><Structure DataType="AB:1769_IF8:I:0">
+<DataValueMember Name="Fault" DataType="DINT" Radix="Binary" Value="2#0000_0000_0000_0000_0000_0000_0000_0000"/>
+<DataValueMember Name="Ch0Data" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch1Data" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch2Data" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch3Data" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch4Data" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch5Data" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch6Data" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch7Data" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="RealTimeSample" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="CombinedStatus" DataType="SINT" Radix="Binary" Value="2#0000_0000"/>
+<DataValueMember Name="Ch0Status" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch1Status" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch2Status" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch3Status" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch4Status" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch5Status" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch6Status" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch7Status" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch0_1Status" DataType="SINT" Radix="Binary" Value="2#0000_0000"/>
+<DataValueMember Name="Ch0OverRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch0UnderRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch0HAlarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch0LAlarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch1OverRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch1UnderRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch1HAlarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch1LAlarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch2_3Status" DataType="SINT" Radix="Binary" Value="2#0000_0000"/>
+<DataValueMember Name="Ch2OverRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch2UnderRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch2HAlarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch2LAlarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch3OverRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch3UnderRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch3HAlarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch3LAlarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch4_5Status" DataType="SINT" Radix="Binary" Value="2#0000_0000"/>
+<DataValueMember Name="Ch4OverRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch4UnderRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch4HAlarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch4LAlarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch5OverRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch5UnderRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch5HAlarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch5LAlarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch6_7Status" DataType="SINT" Radix="Binary" Value="2#0000_0000"/>
+<DataValueMember Name="Ch6OverRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch6UnderRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch6HAlarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch6LAlarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch7OverRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch7UnderRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch7HAlarm" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch7LAlarm" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</InputTag>
+<OutputTag>
+<Data>00 00 00 00</Data>
+<ForceData>00 00 00 00 00 00 00 00 00 00 00 00</ForceData>
+<Data Format="Decorated"><Structure DataType="AB:1769_IF8:O:0">
+<DataValueMember Name="AlarmUnlatch" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="Ch0HAlarmUnlatch" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch0LAlarmUnlatch" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch1HAlarmUnlatch" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch1LAlarmUnlatch" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch2HAlarmUnlatch" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch2LAlarmUnlatch" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch3HAlarmUnlatch" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch3LAlarmUnlatch" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch4HAlarmUnlatch" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch4LAlarmUnlatch" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch5HAlarmUnlatch" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch5LAlarmUnlatch" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch6HAlarmUnlatch" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch6LAlarmUnlatch" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch7HAlarmUnlatch" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch7LAlarmUnlatch" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</OutputTag>
+</Connection>
+</Connections>
+</Communications>
+<ExtendedProperties><public><ConfigID>300</ConfigID></public></ExtendedProperties>
+</Module>
+<Module Name="OA" CatalogNumber="1769-OF8C/A" Vendor="1" ProductType="10" ProductCode="40" Major="1" Minor="1" ParentModule="Local" ParentModPortId="1" Inhibited="false" MajorFault="true"
+>
+<EKey State="CompatibleModule"/>
+<Ports>
+<Port Id="1" Address="4" Type="Compact" Upstream="true"/>
+</Ports>
+<Communications CommMethod="536870913">
+<ConfigTag ConfigSize="132">
+<Data>88 00 00 00 66 00 00 00 01 00 00 00 00 00 00 00 
+00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 01 00 00 00 00 00</Data>
+<Data Format="Decorated"><Structure DataType="AB:1769_OF8C:C:0">
+<DataValueMember Name="Ch0ProgToFaultEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch0HoldForInit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch0ProgMode" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch0FaultMode" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch0RampEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch0AlarmLatchEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch0OverRangeInterruptEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch0UnderRangeInterruptEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch0En" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch0Range" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch0DataFormat" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch0FaultValue" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch0ProgValue" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch0LClampValue" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch0HClampValue" DataType="INT" Radix="Decimal" Value="1"/>
+<DataValueMember Name="Ch0RampRate" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch1ProgToFaultEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch1HoldForInit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch1ProgMode" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch1FaultMode" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch1RampEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch1AlarmLatchEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch1OverRangeInterruptEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch1UnderRangeInterruptEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch1En" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch1Range" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch1DataFormat" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch1FaultValue" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch1ProgValue" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch1LClampValue" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch1HClampValue" DataType="INT" Radix="Decimal" Value="1"/>
+<DataValueMember Name="Ch1RampRate" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch2ProgToFaultEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch2HoldForInit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch2ProgMode" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch2FaultMode" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch2RampEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch2AlarmLatchEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch2OverRangeInterruptEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch2UnderRangeInterruptEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch2En" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch2Range" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch2DataFormat" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch2FaultValue" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch2ProgValue" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch2LClampValue" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch2HClampValue" DataType="INT" Radix="Decimal" Value="1"/>
+<DataValueMember Name="Ch2RampRate" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch3ProgToFaultEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch3HoldForInit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch3ProgMode" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch3FaultMode" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch3RampEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch3AlarmLatchEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch3OverRangeInterruptEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch3UnderRangeInterruptEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch3En" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch3Range" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch3DataFormat" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch3FaultValue" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch3ProgValue" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch3LClampValue" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch3HClampValue" DataType="INT" Radix="Decimal" Value="1"/>
+<DataValueMember Name="Ch3RampRate" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch4ProgToFaultEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch4HoldForInit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch4ProgMode" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch4FaultMode" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch4RampEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch4AlarmLatchEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch4OverRangeInterruptEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch4UnderRangeInterruptEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch4En" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch4Range" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch4DataFormat" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch4FaultValue" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch4ProgValue" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch4LClampValue" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch4HClampValue" DataType="INT" Radix="Decimal" Value="1"/>
+<DataValueMember Name="Ch4RampRate" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch5ProgToFaultEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch5HoldForInit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch5ProgMode" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch5FaultMode" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch5RampEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch5AlarmLatchEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch5OverRangeInterruptEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch5UnderRangeInterruptEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch5En" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch5Range" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch5DataFormat" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch5FaultValue" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch5ProgValue" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch5LClampValue" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch5HClampValue" DataType="INT" Radix="Decimal" Value="1"/>
+<DataValueMember Name="Ch5RampRate" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch6ProgToFaultEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch6HoldForInit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch6ProgMode" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch6FaultMode" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch6RampEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch6AlarmLatchEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch6OverRangeInterruptEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch6UnderRangeInterruptEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch6En" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch6Range" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch6DataFormat" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch6FaultValue" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch6ProgValue" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch6LClampValue" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch6HClampValue" DataType="INT" Radix="Decimal" Value="1"/>
+<DataValueMember Name="Ch6RampRate" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch7ProgToFaultEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch7HoldForInit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch7ProgMode" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch7FaultMode" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch7RampEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch7AlarmLatchEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch7OverRangeInterruptEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch7UnderRangeInterruptEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch7En" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch7Range" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch7DataFormat" DataType="SINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch7FaultValue" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch7ProgValue" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch7LClampValue" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch7HClampValue" DataType="INT" Radix="Decimal" Value="1"/>
+<DataValueMember Name="Ch7RampRate" DataType="INT" Radix="Decimal" Value="0"/>
+</Structure>
+</Data>
+</ConfigTag>
+<Connections>
+<Connection Name="Output" RPI="5000" Type="Output" EventID="0" ProgrammaticallySendEventTrigger="false">
+<InputTag>
+<ForceData>00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00</ForceData>
+<Data Format="Decorated"><Structure DataType="AB:1769_OF8C:I:0">
+<DataValueMember Name="Fault" DataType="DINT" Radix="Binary" Value="2#0000_0000_0000_0000_0000_0000_0000_0000"/>
+<DataValueMember Name="CombinedStatus" DataType="SINT" Radix="Binary" Value="2#0000_0000"/>
+<DataValueMember Name="Ch0Status" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch1Status" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch2Status" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch3Status" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch4Status" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch5Status" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch6Status" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch7Status" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ModuleStatus" DataType="SINT" Radix="Binary" Value="2#0000_0000"/>
+<DataValueMember Name="PowerFail" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch0_1Status" DataType="SINT" Radix="Binary" Value="2#0000_0000"/>
+<DataValueMember Name="Ch0OverRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch0UnderRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch0InHold" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch0OpenWire" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch1OverRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch1UnderRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch1InHold" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch1OpenWire" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch2_3Status" DataType="SINT" Radix="Binary" Value="2#0000_0000"/>
+<DataValueMember Name="Ch2OverRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch2UnderRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch2InHold" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch2OpenWire" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch3OverRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch3UnderRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch3InHold" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch3OpenWire" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch4_5Status" DataType="SINT" Radix="Binary" Value="2#0000_0000"/>
+<DataValueMember Name="Ch4OverRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch4UnderRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch4InHold" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch4OpenWire" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch5OverRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch5UnderRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch5InHold" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch5OpenWire" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch6_7Status" DataType="SINT" Radix="Binary" Value="2#0000_0000"/>
+<DataValueMember Name="Ch6OverRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch6UnderRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch6InHold" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch6OpenWire" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch7OverRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch7UnderRange" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch7InHold" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch7OpenWire" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch0ReadBack" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch1ReadBack" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch2ReadBack" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch3ReadBack" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch4ReadBack" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch5ReadBack" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch6ReadBack" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch7ReadBack" DataType="INT" Radix="Decimal" Value="0"/>
+</Structure>
+</Data>
+</InputTag>
+<OutputTag>
+<Data>00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00</Data>
+<ForceData>00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00</ForceData>
+<Data Format="Decorated"><Structure DataType="AB:1769_OF8C:O:0">
+<DataValueMember Name="Ch0Data" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch1Data" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch2Data" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch3Data" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch4Data" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch5Data" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch6Data" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ch7Data" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="AlarmUnlatch" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="Ch0OverRangeUnlatch" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch0UnderRangeUnlatch" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch1OverRangeUnlatch" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch1UnderRangeUnlatch" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch2OverRangeUnlatch" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch2UnderRangeUnlatch" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch3OverRangeUnlatch" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch3UnderRangeUnlatch" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch4OverRangeUnlatch" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch4UnderRangeUnlatch" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch5OverRangeUnlatch" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch5UnderRangeUnlatch" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch6OverRangeUnlatch" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch6UnderRangeUnlatch" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch7OverRangeUnlatch" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ch7UnderRangeUnlatch" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</OutputTag>
+</Connection>
+</Connections>
+</Communications>
+<ExtendedProperties><public><ConfigID>100</ConfigID></public></ExtendedProperties>
+</Module>
+<Module Name="HSC" CatalogNumber="1769-HSC/A" Vendor="1" ProductType="109" ProductCode="19" Major="1" Minor="1" ParentModule="Local" ParentModPortId="1" Inhibited="false" MajorFault="true"
+>
+<EKey State="CompatibleModule"/>
+<Ports>
+<Port Id="1" Address="5" Type="Compact" Upstream="true"/>
+</Ports>
+<Communications CommMethod="536870913">
+<ConfigTag ConfigSize="240">
+<Data>F4 00 00 00 66 00 00 00 01 00 00 00 00 01 00 00 
+00 00 00 00 00 00 00 00 FF FF FF 7F 00 00 00 80 
+00 00 00 00 00 00 01 00 0A 00 00 00 FF FF FF 7F 
+00 00 00 80 00 00 00 00 00 00 01 00 0A 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00</Data>
+<Data Format="Decorated"><Structure DataType="AB:1769_HSC:C:0">
+<DataValueMember Name="Config0" DataType="INT" Radix="Binary" Value="2#0000_0001_0000_0000"/>
+<DataValueMember Name="OverCurrentLatchOff" DataType="BOOL" Value="0"/>
+<DataValueMember Name="CtrReset" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ProgToFaultEn" DataType="BOOL" Value="0"/>
+<DataValueMember Name="NumberOfCounters_0" DataType="BOOL" Value="1"/>
+<DataValueMember Name="NumberOfCounters_1" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Filter" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="FilterA0_0" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FilterA0_1" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FilterB0_0" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FilterB0_1" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FilterZ0_0" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FilterZ0_1" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FilterA1_0" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FilterA1_1" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FilterB1_0" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FilterB1_1" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FilterZ1_0" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FilterZ1_1" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ProgMode" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="Out0ProgMode" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Out1ProgMode" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Out2ProgMode" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Out3ProgMode" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Out0ProgStateRun" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Out1ProgStateRun" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Out2ProgStateRun" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Out3ProgStateRun" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ProgValue" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="Out0ProgValue" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Out1ProgValue" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Out2ProgValue" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Out3ProgValue" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FaultMode" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="Out0FaultMode" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Out1FaultMode" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Out2FaultMode" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Out3FaultMode" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Out0FaultStateRun" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Out1FaultStateRun" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Out2FaultStateRun" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Out3FaultStateRun" DataType="BOOL" Value="0"/>
+<DataValueMember Name="FaultValue" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="Out0FaultValue" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Out1FaultValue" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Out2FaultValue" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Out3FaultValue" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr0MaxCount" DataType="DINT" Radix="Decimal" Value="2147483647"/>
+<DataValueMember Name="Ctr0MinCount" DataType="DINT" Radix="Decimal" Value="-2147483648"/>
+<DataValueMember Name="Ctr0Preset" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ctr0Hysteresis" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ctr0Scalar" DataType="INT" Radix="Decimal" Value="1"/>
+<DataValueMember Name="Ctr0CyclicRateUpdateTime" DataType="INT" Radix="Decimal" Value="10"/>
+<DataValueMember Name="Ctr0Config" DataType="SINT" Radix="Binary" Value="2#0000_0000"/>
+<DataValueMember Name="Ctr0OperationMode_0" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr0OperationMode_1" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr0OperationMode_2" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr0Config1" DataType="SINT" Radix="Binary" Value="2#0000_0000"/>
+<DataValueMember Name="Ctr0StorageMode_0" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr0StorageMode_1" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr0StorageMode_2" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr0Linear" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr1MaxCount" DataType="DINT" Radix="Decimal" Value="2147483647"/>
+<DataValueMember Name="Ctr1MinCount" DataType="DINT" Radix="Decimal" Value="-2147483648"/>
+<DataValueMember Name="Ctr1Preset" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ctr1Hysteresis" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ctr1Scalar" DataType="INT" Radix="Decimal" Value="1"/>
+<DataValueMember Name="Ctr1CyclicRateUpdateTime" DataType="INT" Radix="Decimal" Value="10"/>
+<DataValueMember Name="Ctr1Config" DataType="SINT" Radix="Binary" Value="2#0000_0000"/>
+<DataValueMember Name="Ctr1OperationMode_0" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr1OperationMode_1" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr1OperationMode_2" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr1Config1" DataType="SINT" Radix="Binary" Value="2#0000_0000"/>
+<DataValueMember Name="Ctr1StorageMode_0" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr1StorageMode_1" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr1StorageMode_2" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr1Linear" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr2MaxCount" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ctr2MinCount" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ctr2Preset" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ctr2Hysteresis" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ctr2Scalar" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ctr2CyclicRateUpdateTime" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ctr2Config" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="Ctr2Linear" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr3MaxCount" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ctr3MinCount" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ctr3Preset" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ctr3Hysteresis" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ctr3Scalar" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ctr3CyclicRateUpdateTime" DataType="INT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ctr3Config" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="Ctr3Linear" DataType="BOOL" Value="0"/>
+<ArrayMember Name="Range0To11" DataType="AB:1769_HSC_Struct_Range:C:0" Dimensions="12">
+<Element Index="[0]">
+<Structure DataType="AB:1769_HSC_Struct_Range:C:0">
+<DataValueMember Name="HighLimit" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="LowLimit" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="OutputControl" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="RangeConfig" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="ToThisCounter_0" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ToThisCounter_1" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Type" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Invert" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[1]">
+<Structure DataType="AB:1769_HSC_Struct_Range:C:0">
+<DataValueMember Name="HighLimit" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="LowLimit" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="OutputControl" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="RangeConfig" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="ToThisCounter_0" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ToThisCounter_1" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Type" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Invert" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[2]">
+<Structure DataType="AB:1769_HSC_Struct_Range:C:0">
+<DataValueMember Name="HighLimit" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="LowLimit" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="OutputControl" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="RangeConfig" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="ToThisCounter_0" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ToThisCounter_1" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Type" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Invert" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[3]">
+<Structure DataType="AB:1769_HSC_Struct_Range:C:0">
+<DataValueMember Name="HighLimit" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="LowLimit" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="OutputControl" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="RangeConfig" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="ToThisCounter_0" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ToThisCounter_1" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Type" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Invert" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[4]">
+<Structure DataType="AB:1769_HSC_Struct_Range:C:0">
+<DataValueMember Name="HighLimit" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="LowLimit" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="OutputControl" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="RangeConfig" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="ToThisCounter_0" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ToThisCounter_1" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Type" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Invert" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[5]">
+<Structure DataType="AB:1769_HSC_Struct_Range:C:0">
+<DataValueMember Name="HighLimit" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="LowLimit" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="OutputControl" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="RangeConfig" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="ToThisCounter_0" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ToThisCounter_1" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Type" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Invert" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[6]">
+<Structure DataType="AB:1769_HSC_Struct_Range:C:0">
+<DataValueMember Name="HighLimit" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="LowLimit" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="OutputControl" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="RangeConfig" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="ToThisCounter_0" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ToThisCounter_1" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Type" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Invert" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[7]">
+<Structure DataType="AB:1769_HSC_Struct_Range:C:0">
+<DataValueMember Name="HighLimit" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="LowLimit" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="OutputControl" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="RangeConfig" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="ToThisCounter_0" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ToThisCounter_1" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Type" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Invert" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[8]">
+<Structure DataType="AB:1769_HSC_Struct_Range:C:0">
+<DataValueMember Name="HighLimit" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="LowLimit" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="OutputControl" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="RangeConfig" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="ToThisCounter_0" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ToThisCounter_1" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Type" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Invert" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[9]">
+<Structure DataType="AB:1769_HSC_Struct_Range:C:0">
+<DataValueMember Name="HighLimit" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="LowLimit" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="OutputControl" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="RangeConfig" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="ToThisCounter_0" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ToThisCounter_1" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Type" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Invert" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[10]">
+<Structure DataType="AB:1769_HSC_Struct_Range:C:0">
+<DataValueMember Name="HighLimit" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="LowLimit" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="OutputControl" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="RangeConfig" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="ToThisCounter_0" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ToThisCounter_1" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Type" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Invert" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[11]">
+<Structure DataType="AB:1769_HSC_Struct_Range:C:0">
+<DataValueMember Name="HighLimit" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="LowLimit" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="OutputControl" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="RangeConfig" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="ToThisCounter_0" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ToThisCounter_1" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Type" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Invert" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+</ArrayMember>
+</Structure>
+</Data>
+</ConfigTag>
+<Connections>
+<Connection Name="Output" RPI="5000" Type="Output" EventID="0" ProgrammaticallySendEventTrigger="false">
+<InputTag>
+<ForceData>00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00</ForceData>
+<Data Format="Decorated"><Structure DataType="AB:1769_HSC:I:0">
+<DataValueMember Name="Fault" DataType="DINT" Radix="Binary" Value="2#0000_0000_0000_0000_0000_0000_0000_0000"/>
+<DataValueMember Name="InputState" DataType="SINT" Radix="Binary" Value="2#0000_0000"/>
+<DataValueMember Name="InputStateA0" DataType="BOOL" Value="0"/>
+<DataValueMember Name="InputStateB0" DataType="BOOL" Value="0"/>
+<DataValueMember Name="InputStateZ0" DataType="BOOL" Value="0"/>
+<DataValueMember Name="InputStateA1" DataType="BOOL" Value="0"/>
+<DataValueMember Name="InputStateB1" DataType="BOOL" Value="0"/>
+<DataValueMember Name="InputStateZ1" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Readback" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="Status" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="Out0OverCurrent" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Out1OverCurrent" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Out2OverCurrent" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Out3OverCurrent" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ModConfig" DataType="BOOL" Value="0"/>
+<DataValueMember Name="InvalidOutput" DataType="BOOL" Value="0"/>
+<DataValueMember Name="GenError" DataType="BOOL" Value="0"/>
+<DataValueMember Name="InvalidCtrAssignToRange12" DataType="BOOL" Value="0"/>
+<DataValueMember Name="InvalidCtrAssignToRange13" DataType="BOOL" Value="0"/>
+<DataValueMember Name="InvalidCtrAssignToRange14" DataType="BOOL" Value="0"/>
+<DataValueMember Name="InvalidCtrAssignToRange15" DataType="BOOL" Value="0"/>
+<DataValueMember Name="InvalidRangeLimit12" DataType="BOOL" Value="0"/>
+<DataValueMember Name="InvalidRangeLimit13" DataType="BOOL" Value="0"/>
+<DataValueMember Name="InvalidRangeLimit14" DataType="BOOL" Value="0"/>
+<DataValueMember Name="InvalidRangeLimit15" DataType="BOOL" Value="0"/>
+<DataValueMember Name="RangeActive" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="Ctr0CurrentCount" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ctr0StoredCount" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ctr0CurrentRate" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ctr0PulseInterval" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ctr0Status" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="Ctr0Overflow" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr0Underflow" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr0RisingEdgeZ" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr0InvalidDirectWrite" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr0RateValid" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr0PresetWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr1CurrentCount" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ctr1StoredCount" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ctr1CurrentRate" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ctr1PulseInterval" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ctr1Status" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="Ctr1Overflow" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr1Underflow" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr1RisingEdgeZ" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr1InvalidDirectWrite" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr1InvalidCounter" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr1RateValid" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr1PresetWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr2CurrentCount" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ctr2CurrentRate" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ctr2Status" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="Ctr2Overflow" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr2Underflow" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr2InvalidDirectWrite" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr2InvalidCounter" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr2RateValid" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr2PresetWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr3CurrentCount" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ctr3CurrentRate" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Ctr3Status" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="Ctr3Overflow" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr3Underflow" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr3InvalidDirectWrite" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr3InvalidCounter" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr3RateValid" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr3PresetWarning" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</InputTag>
+<OutputTag>
+<Data>00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00</Data>
+<ForceData>00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 00 00 00 00</ForceData>
+<Data Format="Decorated"><Structure DataType="AB:1769_HSC:O:0">
+<DataValueMember Name="OutputOnMask" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="OutputOffMask" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="RangeEn" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="ResetBlownFuse" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr0" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="Ctr0En" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr0SoftPreset" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr0ResetCountOverflow" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr0ResetCountUnderflow" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr0DirectionInvert" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr0DirectionInhibit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr0ZInvert" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr0ZInhibit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr0ResetRisingEdgeZ" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr0ResetCtrPresetWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr1" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="Ctr1En" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr1SoftPreset" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr1ResetCountOverflow" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr1ResetCountUnderflow" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr1DirectionInvert" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr1DirectionInhibit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr1ZInvert" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr1ZInhibit" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr1ResetRisingEdgeZ" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr1ResetCtrPresetWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr2" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="Ctr2En" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr2SoftPreset" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr2ResetCountOverflow" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr2ResetCountUnderflow" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr2DirectionInvert" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr2ResetCtrPresetWarning" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr3" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="Ctr3En" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr3SoftPreset" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr3ResetCountOverflow" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr3ResetCountUnderflow" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr3DirectionInvert" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Ctr3ResetCtrPresetWarning" DataType="BOOL" Value="0"/>
+<ArrayMember Name="Range12To15" DataType="AB:1769_HSC_Struct_Out:O:0" Dimensions="4">
+<Element Index="[0]">
+<Structure DataType="AB:1769_HSC_Struct_Out:O:0">
+<DataValueMember Name="HiLimOrDirWr" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="LowLimit" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="OutputControl" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="Config" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="ToThisCounter_0" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ToThisCounter_1" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Type" DataType="BOOL" Value="0"/>
+<DataValueMember Name="LoadDirectWrite" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Invert" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[1]">
+<Structure DataType="AB:1769_HSC_Struct_Out:O:0">
+<DataValueMember Name="HiLimOrDirWr" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="LowLimit" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="OutputControl" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="Config" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="ToThisCounter_0" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ToThisCounter_1" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Type" DataType="BOOL" Value="0"/>
+<DataValueMember Name="LoadDirectWrite" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Invert" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[2]">
+<Structure DataType="AB:1769_HSC_Struct_Out:O:0">
+<DataValueMember Name="HiLimOrDirWr" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="LowLimit" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="OutputControl" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="Config" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="ToThisCounter_0" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ToThisCounter_1" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Type" DataType="BOOL" Value="0"/>
+<DataValueMember Name="LoadDirectWrite" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Invert" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+<Element Index="[3]">
+<Structure DataType="AB:1769_HSC_Struct_Out:O:0">
+<DataValueMember Name="HiLimOrDirWr" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="LowLimit" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="OutputControl" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="Config" DataType="INT" Radix="Binary" Value="2#0000_0000_0000_0000"/>
+<DataValueMember Name="ToThisCounter_0" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ToThisCounter_1" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Type" DataType="BOOL" Value="0"/>
+<DataValueMember Name="LoadDirectWrite" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Invert" DataType="BOOL" Value="0"/>
+</Structure>
+</Element>
+</ArrayMember>
+</Structure>
+</Data>
+</OutputTag>
+</Connection>
+</Connections>
+</Communications>
+<ExtendedProperties><public><ConfigID>100</ConfigID></public></ExtendedProperties>
+</Module>
+</Modules>
+<AddOnInstructionDefinitions/>
+<Tags/>
+<Programs>
+</Programs>
+<Tasks>
+</Tasks>
+<CommPorts>
+<SerialPort Channel="0" BaudRate="19200" Parity="No Parity" DataBits="8 Bits of Data" StopBits="1 Stop Bit" ComDriverId="DF1" RTSOffDelay="0" RTSSendDelay="0" ControlLine="No Handshake" RemoteModeChangeFlag="false" ModeChangeAttentionChar="27"
+ SystemModeCharacter="83" UserModeCharacter="85" DCDWaitDelay="0">
+<ASCII XONXOFFEnable="false" DeleteMode="0" EchoMode="0" TerminationChars="65293" AppendChars="2573" BufferSize="82"/>
+<DF1 DuplicateDetection="true" ErrorDetection="BCC Error" EmbeddedResponseEnable="Autodetect" DF1Mode="Pt to Pt" ACKTimeout="50" NAKReceiveLimit="3" ENQTransmitLimit="3" TransmitRetries="3" StationAddress="0" ReplyMessageWait="5" PollingMode="Message Based (slave can initiate messages)"
+ MasterMessageTransmit="Between station polls" NormalPollNodeFile="&lt;NA&gt;" NormalPollGroupSize="0" PriorityPollNodeFile="&lt;NA&gt;" ActiveStationFile="&lt;NA&gt;" SlavePollTimeout="3000" EOTSuppression="0" MaxStationAddress="31" TokenHoldFactor="1" EnableStoreFwd="false" StoreFwdFile="&lt;NA&gt;"
+/>
+</SerialPort>
+</CommPorts>
+<CST MasterID="0"/>
+<WallClockTime LocalTimeAdjustment="0" TimeZone="0"/>
+<Trends/>
+</Controller>
+</RSLogix5000Content>

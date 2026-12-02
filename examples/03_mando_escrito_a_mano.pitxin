@@ -1,0 +1,32 @@
+# Archivo de prueba 03 - El mismo manipulador del archivo 02, con el mando escrito peldaño por peldaño
+#
+# Cada línea "BOBINA = contactos" es un peldaño de la escalera:
+#   espacio = serie, | = paralelo, ( ) agrupa, ' = contacto cerrado (NC).
+# Es exactamente lo que genera el nivel seq en el archivo 02 (compruébalo con F8 allí).
+
+cil A bi S1 S2 Y1 Y2
+cil B bi B1 B2 Y3 Y4
+cil C bi B3 B4 Y5 Y6
+cil D 53 S3 B5 Y7 Y8
+diag A B C D 30s
+puls S4 S5                      # marcha y paro
+inter S0                        # emergencia (interruptor enclavado)
+
+KE = S0'                        # relé de "no emergencia"
+KM = (S4 | KM) S5' KE           # marcha con enclavamiento, paro y emergencia
+K1 = (K4 S1 | KM K3' K4' | K1) K2' KE      # grupo 1: (C- D-) B+ A+
+K2 = (K1 S2 | K2) K3' KE                   # grupo 2: B- D+ [2s] A-
+K3 = (K2 S1 | K3) K4' KE                   # grupo 3: D- B+ A+
+K4 = (K3 S2 | K4) K1' KE                   # grupo 4: B- (C+ D+) [2s] A-
+T1 2s = K2 B5 | K4 B4 B5                   # espera de 2 s antes de A-
+---
+Y1 = K1 B2 | K3 B2              # A+
+Y2 = K2 T1 | K4 T1 | KE'        # A-  (y retorno en emergencia)
+Y3 = K1 B3 S3 KM | K3 S3        # B+
+Y4 = K2 | K4 | KE'              # B-
+Y5 = K4 B1                      # C+
+Y6 = K1 | KE'                   # C-
+Y7 = K2 B1 | K4 B1              # D+
+Y8 = K1 | K3                    # D-
+
+test S4 -> B+ A+ B- D+ A- D- B+ A+ B- C+D+ A- C-D-

@@ -1,0 +1,16 @@
+# Archivo de prueba 05 - Método paso a paso máximo con válvulas de muelle
+#
+#   - método máximo: una memoria por paso (K1..K6); el ciclo arranca con marcha y todo en reposo.
+#   - A y B usan 5/2 monoestable y C es de simple efecto (3/2 NC): el compilador RETIENE cada
+#     solenoide desde que el cilindro sale hasta que le toca volver (si se soltara, el muelle lo regresa).
+#   - Espera de 1 s antes de C+, marcha/paro con ciclo continuo y emergencia (todo vuelve por muelle).
+
+cil A mono A0 A1 Y1
+cil B mono B0 B1 Y2
+cil C se C0 C1 Y3
+diag A B C 20s
+
+seq A+ B+ [1s] C+ C- B- A-
+metodo maximo
+marcha S1 paro S2
+emergencia S0

@@ -1,0 +1,278 @@
+{
+"opc_out": {
+"objs": {
+"0": [
+"DDEOutput O0 45056 29696 192512 115712 0 0 250883",
+" S dxf_prim_list V 0",
+" S enum_FEST B F",
+" S enum S ",
+" S user_name_FEST B T",
+" S user_name S get_0",
+" S OPC_SERVER_FEST B T",
+" S OPC_SERVER S FestoDidactic.EzOPC.2",
+" S OPC_ITEM_FEST B T",
+" S OPC_ITEM S EasyPort1.OutputPort1",
+" S DDE_ADDR_FEST B T",
+" S DDE_ADDR S 100",
+" S EZP_COM_AUTO I 0",
+" S EZP_COM I 0",
+" S EZP_MOD I 0",
+" S EZP_BYTE I 0",
+" S COLOR1 I 65535",
+" S COLOR2 I 255",
+" F con_descr1 x_offset I 0",
+" F con_descr1 y_offset I 0",
+" F con_descr2 x_offset I 0",
+" F con_descr2 y_offset I 0",
+" F con_descr3 x_offset I 0",
+" F con_descr3 y_offset I 0",
+" F con_descr4 x_offset I 0",
+" F con_descr4 y_offset I 0",
+" F con_descr5 x_offset I 0",
+" F con_descr5 y_offset I 0",
+" F con_descr6 x_offset I 0",
+" F con_descr6 y_offset I 0",
+" F con_descr7 x_offset I 0",
+" F con_descr7 y_offset I 0",
+" F con_descr8 x_offset I 0",
+" F con_descr8 y_offset I 0",
+" F label_pos x_offset I 0",
+" F label_pos y_offset I 0"
+],
+"1": [
+"EConnection O1 49152 24576 59392 34816 0 0 204803"
+],
+"2": [
+"EConnection O2 67584 24576 77824 34816 0 0 460803"
+],
+"3": [
+"EConnection O3 86016 24576 96256 34816 0 0 389123"
+],
+"4": [
+"EConnection O4 104448 24576 114688 34816 0 0 645123"
+],
+"5": [
+"EConnection O5 122880 24576 133120 34816 0 0 491523"
+],
+"6": [
+"EConnection O6 141312 24576 151552 34816 0 0 747523"
+],
+"7": [
+"EConnection O7 159744 24576 169984 34816 0 0 675843"
+],
+"8": [
+"EConnection O8 178176 24576 188416 34816 0 0 931843"
+]
+},
+"order": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8
+],
+"gates": {
+"0": [
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8
+]
+},
+"cons": [],
+"origin": [
+45056,
+29696
+],
+"ports": {
+"0": 1,
+"1": 2,
+"2": 3,
+"3": 4,
+"4": 5,
+"5": 6,
+"6": 7,
+"7": 8
+},
+"syms": {
+"0": [
+"1 0 18432 0 86016",
+"1 0 86016 147456 86016",
+"1 147456 86016 147456 18432",
+"1 147456 18432 0 18432",
+"1 0 36864 147456 36864",
+"7 73728 70656 24 1 0 0 0 FluidSIM Out",
+"1 0 36864 0 18432",
+"1 18432 36864 18432 18432",
+"1 36864 36864 36864 18432",
+"1 9216 18432 9216 0",
+"1 27648 18432 27648 0",
+"1 55296 36864 55296 18432",
+"1 73728 36864 73728 18432",
+"1 92160 36864 92160 18432",
+"1 110592 36864 110592 18432",
+"1 129024 36864 129024 18432",
+"7 9216 30720 12 4 0 0 0 0",
+"7 27648 30720 12 4 0 0 0 1",
+"7 46080 30720 12 4 0 0 0 2",
+"7 64512 30720 12 4 0 0 0 3",
+"7 82944 30720 12 4 0 0 0 4",
+"7 101376 30720 12 4 0 0 0 5",
+"7 119808 30720 12 4 0 0 0 6",
+"7 138240 30720 12 4 0 0 0 7",
+"1 46080 18432 46080 0",
+"1 119808 18432 119808 0",
+"1 138240 18432 138240 0",
+"1 64512 18432 64512 0",
+"1 82944 18432 82944 0",
+"1 101376 18432 101376 0"
+]
+}
+},
+"opc_in": {
+"objs": {
+"0": [
+"DDEInput O0 32768 23552 180224 109568 0 0 281603",
+" S dxf_prim_list V 0",
+" S enum_FEST B F",
+" S enum S ",
+" S user_name_FEST B T",
+" S user_name S set_0",
+" S OPC_SERVER_FEST B T",
+" S OPC_SERVER S FestoDidactic.EzOPC.2",
+" S OPC_ITEM_FEST B T",
+" S OPC_ITEM S EasyPort1.InputPort1",
+" S DDE_ADDR_FEST B T",
+" S DDE_ADDR S 100",
+" S BEHAVIOR_FEST B T",
+" S BEHAVIOR S NORMAL",
+" S EZP_COM_AUTO I 0",
+" S EZP_COM I 0",
+" S EZP_MOD I 0",
+" S EZP_BYTE I 0",
+" S COLOR1 I 65280",
+" S COLOR2 I 255",
+" F con_descr1 x_offset I 0",
+" F con_descr1 y_offset I 0",
+" F con_descr2 x_offset I 0",
+" F con_descr2 y_offset I 0",
+" F con_descr3 x_offset I 0",
+" F con_descr3 y_offset I 0",
+" F con_descr4 x_offset I 0",
+" F con_descr4 y_offset I 0",
+" F con_descr5 x_offset I 0",
+" F con_descr5 y_offset I 0",
+" F con_descr6 x_offset I 0",
+" F con_descr6 y_offset I 0",
+" F con_descr7 x_offset I 0",
+" F con_descr7 y_offset I 0",
+" F con_descr8 x_offset I 0",
+" F con_descr8 y_offset I 0"
+],
+"1": [
+"EConnection O1 36864 104448 47104 114688 0 0 337923"
+],
+"2": [
+"EConnection O2 55296 104448 65536 114688 0 0 409603"
+],
+"3": [
+"EConnection O3 73728 104448 83968 114688 0 0 235523"
+],
+"4": [
+"EConnection O4 92160 104448 102400 114688 0 0 307203"
+],
+"5": [
+"EConnection O5 110592 104448 120832 114688 0 0 51203"
+],
+"6": [
+"EConnection O6 129024 104448 139264 114688 0 0 122883"
+],
+"7": [
+"EConnection O7 147456 104448 157696 114688 0 0 1259523"
+],
+"8": [
+"EConnection O8 165888 104448 176128 114688 0 0 1003523"
+]
+},
+"order": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8
+],
+"gates": {
+"0": [
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8
+]
+},
+"cons": [],
+"origin": [
+32768,
+23552
+],
+"ports": {
+"0": 1,
+"1": 2,
+"2": 3,
+"3": 4,
+"4": 5,
+"5": 6,
+"6": 7,
+"7": 8
+},
+"syms": {
+"0": [
+"1 0 67584 0 0",
+"1 0 0 147456 0",
+"1 147456 0 147456 67584",
+"1 147456 67584 0 67584",
+"1 0 49152 147456 49152",
+"7 73728 33792 24 1 0 0 0 FluidSIM In",
+"1 0 49152 0 67584",
+"1 18432 49152 18432 67584",
+"1 36864 49152 36864 67584",
+"1 9216 67584 9216 86016",
+"1 27648 67584 27648 86016",
+"1 55296 49152 55296 67584",
+"1 46080 67584 46080 86016",
+"1 73728 49152 73728 67584",
+"1 92160 49152 92160 67584",
+"1 110592 49152 110592 67584",
+"1 129024 49152 129024 67584",
+"1 119808 67584 119808 86016",
+"1 138240 67584 138240 86016",
+"1 64512 67584 64512 86016",
+"1 82944 67584 82944 86016",
+"1 101376 67584 101376 86016",
+"7 9216 61440 12 4 0 0 0 0",
+"7 27648 61440 12 4 0 0 0 1",
+"7 46080 61440 12 4 0 0 0 2",
+"7 64512 61440 12 4 0 0 0 3",
+"7 82944 61440 12 4 0 0 0 4",
+"7 101376 61440 12 4 0 0 0 5",
+"7 119808 61440 12 4 0 0 0 6",
+"7 138240 61440 12 4 0 0 0 7"
+]
+}
+}
+}

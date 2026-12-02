@@ -1,0 +1,17 @@
+# Archivo de prueba 09 - Método cascada con los nombres de un tablero de E/S, listo para el PLC
+#
+# Tres cilindros con válvula 5/2 monoestable y los sensores del tablero:
+#   A: S1 adentro, S2 afuera · B: S3 / S4 · C: B5 / B6 (proximidad) · solenoides Y1, Y2, Y3
+#   S9 marcha · S10 paro (en el tablero está cableado NC: al exportar al PLC se invierte solo)
+# La secuencia tiene 3 grupos: {A+ B+} {B- C+} {C- A-}. En cascada bastan 2 memorias (n-1):
+#   línea del grupo 1 = K1 K2' · grupo 2 = K2 · grupo 3 = K1' K2' (el reposo: todas apagadas).
+# F5 compila · la pestaña "Circuito en vivo" lo simula (pulsa S9) · Ctrl+E lo exporta al PLC (.L5X).
+# Cambia "metodo cascada" por "memorias n-1" para ver la otra forma de ahorrar un relé.
+
+cil A mono S1 S2 Y1
+cil B mono S3 S4 Y2
+cil C mono B5 B6 Y3
+diag A B C 20s
+seq A+ B+ B- C+ [2s] C- A-
+metodo cascada
+marcha S9 paro S10

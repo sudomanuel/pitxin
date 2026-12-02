@@ -1,0 +1,36 @@
+# Archivo de prueba 06 - Contador, temporizador a la desconexión, lámpara, bocina y propiedades
+#
+# A sale y entra 3 veces (lo cuenta Z1); al completar la cuenta salen B, C y D.
+#   - B: 5/2 monoestable · C: simple efecto con 3/2 NC · D: 5/3 centro cerrado.
+#   - Z1 3 = cuenta los flancos de A1; Z1.r = reset del contador con el interruptor S3.
+#   - T1 2s off = temporizador a la desconexión (sigue 2 s después de que C1 se apaga).
+#   - Propiedades: carrera de A de 200 mm, presión de red 6 bar, B a 4 bar, caudal de la válvula de C.
+
+cil A bi A0 A1 Y1 Y2
+cil B mono B0 B1 Y3
+cil C se C0 C1 Y5
+cil D 53c D0 D1 Y7 Y8
+diag A B C D 40s
+puls S1 S2
+inter S3
+A.carrera=200
+presion 6
+B.presion=4
+C.val.NN_FLOW=80
+txt "Archivo de prueba 06: A oscila 3 veces, luego B+ C+ D+" @40,2
+
+KM = (S1 | KM) S2'
+Z1 3 = A1                    # cuenta las salidas de A
+Z1.r = S3                    # reset del contador
+Y1 = KM A0 Z1'
+Y2 = A1
+Y3 = Z1
+Y5 = Z1 B1
+Y7 = Z1 C1
+Y8 = KM'
+---
+T1 2s off = C1
+H1 = KM (A0 | A1) Z1'        # paralelo en medio de una serie
+boc BZ = T1
+
+test S1 -> A+ A- A+ A- A+ (A- B+) C+ D+

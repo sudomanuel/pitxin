@@ -1,0 +1,1 @@
+pillow>=10  # only for tools/make_media.py

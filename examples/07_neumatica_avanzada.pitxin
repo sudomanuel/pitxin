@@ -1,0 +1,36 @@
+# Archivo de prueba 07 - Piezas neumáticas avanzadas
+#
+#   - A: marca intermedia A2 a 50 mm (+A2@50) y reguladores de caudal (A sale lento al 30 %).
+#   - B: 5/3 con centro a presión (sin señal, el vástago sale despacio: por eso Y4 lo retiene adentro).
+#   - C: simple efecto con 3/2 NA (está afuera en reposo; Y5 lo hace entrar).
+#   - D: presostatos PS1 (4 bar, tubo que hace salir) y PS2 (3 bar, tubo del vástago).
+#   - S1 y S3 se usan dos veces: el compilador agrega solos los relés KS1 y KS3
+#     (FluidSIM no deja repetir la etiqueta de un pulsador en otro contacto).
+
+cil A bi A0 A1 Y1 Y2 +A2@50     # A2 = leva a media carrera (45 a 55 mm)
+cil B 53p B0 B1 Y3 Y4           # 5/3 centro a presión
+cil C sena C0 C1 Y5             # simple efecto con 3/2 NA
+cil D bi D0 D1 Y6 Y7
+reg A+ 30                       # A sale lento: estrangula el aire que sale del cilindro
+reg A- 100
+pres PS1 D+ 4                   # presostato en el tubo que hace salir a D
+pres PS2 D- 3
+diag A B C D 20s
+puls S1 S2
+sel S3                          # selector (interruptor enclavado)
+
+KM = (S1 | KM) S2' A2'          # un solo ciclo: KM se borra cuando A pasa por la mitad
+K1 = (A2 | K1) A0'
+Y1 = KM A0
+Y2 = A1
+Y3 = K1
+Y4 = K1'
+Y5 = S3
+---
+K2 = (PS1 | K2) D0'             # D vuelve cuando su cámara llega a 4 bar
+Y6 = KM D0 K2'
+Y7 = K2
+H1 = S1
+H2 = S3'
+
+test S1, S3=1@8 -> A+D+ B+D- A- B- C-

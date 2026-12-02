@@ -1,0 +1,12 @@
+# Archivo de prueba 01 - Lo mínimo: solo la secuencia
+#
+# Con una sola línea el compilador:
+#   - declara los cilindros A y B (doble efecto, válvula 5/2 biestable, finales de carrera
+#     A0/A1 y B0/B1 de rodillo, solenoides Y1..Y4),
+#   - crea el pulsador de marcha S1 (un solo ciclo por pulsación),
+#   - diseña el mando por el método paso a paso mínimo (grupos {A+ B+} y {A- B-}, 2 memorias),
+#   - dibuja todo en FluidSIM y prueba la secuencia con el simulador.
+# Pulsa F5 y mira las pestañas "Diagrama de pasos", "Diseño del mando" y "Simulación".
+# F8 muestra el programa completo que se generó.
+
+seq A+ B+ A- B-
